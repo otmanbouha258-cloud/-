@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOUHA WEB | Projects</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d19;
+    background-image:
+      linear-gradient(rgba(5,10,25,.88),rgba(5,10,25,.92)),
+      repeating-linear-gradient(0deg,transparent,transparent 39px,#17365333 40px),
+      repeating-linear-gradient(90deg,transparent,transparent 39px,#17365333 40px);
+    background-attachment: fixed;
+    color: white;
+    min-height: 100vh;
+    transition: .3s;
+}
+
+body.light {
+    background-color: #f1f5fb;
+    background-image:
+      linear-gradient(#f1f5fbea,#f1f5fbef),
+      repeating-linear-gradient(0deg,transparent,transparent 39px,#2474aa22 40px),
+      repeating-linear-gradient(90deg,transparent,transparent 39px,#2474aa22 40px);
+    color: #222;
+}
+
+/* الشريط العلوي */
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    background: #101827dd;
+    backdrop-filter: blur(12px);
+}
+
+body.light .top-bar {
+    background: #ffffffdd;
+}
+
+.site-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    direction: ltr;
+    gap: 3px;
+    color: #20aaff;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-shadow: 0 0 12px #008cff88;
+}
+
+.site-title span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-35px);
+    animation: letterEntry .6s ease forwards;
+    animation-delay: calc(var(--i) * .12s);
+}
+
+@keyframes letterEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+    70% {
+        transform: translateY(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.theme-btn,
+.tools-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #555;
+    background: linear-gradient(145deg,#292929,#111);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #0006;
+    transition: .3s;
+}
+
+body.light .theme-btn,
+body.light .tools-btn {
+    background: white;
+    color: #222;
+}
+
+.theme-btn:hover,
+.tools-btn:hover {
+    transform: scale(1.1);
+}
+
+/* قائمة الأدوات */
+
+.tools-menu {
+    display: none;
+    position: fixed;
+    top: 85px;
+    right: 18px;
+    width: 200px;
+    background: #202536;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 10px 30px #0008;
+    z-index: 1001;
+}
+
+.tools-menu.show {
+    display: block;
+}
+
+.tools-menu a {
+    display: block;
+    padding: 13px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.tools-menu a:hover {
+    background: #35445e;
+}
+
+body.light .tools-menu {
+    background: white;
+}
+
+body.light .tools-menu a {
+    color: #222;
+}
+
+body.light .tools-menu a:hover {
+    background: #eee;
+}
+
+/* المحتوى الرئيسي */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 125px 20px 50px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px;
+    margin-bottom: 45px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#0c2440aa,#101827aa);
+    border: 1px solid #244b6c;
+}
+
+body.light .hero {
+    background: #ffffffb8;
+    border-color: #d4e1ef;
+}
+
+.hero-label {
+    color: #00b9ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.hero p {
+    color: #aaa;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+body.light .hero p {
+    color: #666;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: linear-gradient(135deg,#087cf0,#00bcd4);
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+}
+
+/* المشاريع */
+
+.projects-section {
+    margin-top: 30px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    color: #20aaff;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #999;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
+}
+
+.project-card {
+    background: #202536;
+    border: 1px solid #414c63;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #0005;
+    transition: .3s;
+}
+
+body.light .project-card {
+    background: white;
+    border-color: #ddd;
+    color: #222;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-info {
+    padding: 18px;
+}
+
+.project-info h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: #bbb;
+    line-height: 1.8;
+    min-height: 50px;
+    overflow-wrap: anywhere;
+}
+
+body.light .project-info p {
+    color: #666;
+}
+
+.price {
+    color: #00c6a2;
+    font-weight: bold;
+    font-size: 19px;
+    margin-top: 15px;
+}
+
+.details-btn {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    margin-top: 15px;
+    background: linear-gradient(135deg,#087cf0,#00bcd4);
+    border-radius: 9px;
+    color: white;
+    text-decoration: none;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+/* التواصل */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #999;
+    border-top: 1px solid #ffffff22;
+    margin-top: 50px;
+    background: #101827;
+}
+
+footer h2 {
+    color: #20aaff;
+    margin-bottom: 12px;
+}
+
+footer p {
+    line-height: 1.8;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.social-buttons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 160px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.whatsapp-btn {
+    background: #128C4A;
+}
+
+.facebook-btn {
+    background: #1877F2;
+}
+
+.social-buttons a:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.15);
+}
+
+.social-buttons span {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff1c;
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+/* الاستجابة للأجهزة */
+
+@media(max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width: 550px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-title {
+        font-size: 19px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+  body {
+    background: #050b18;
+    overflow-x: hidden;
+}
+
+.code-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(135deg, #050b18, #07152b);
+}
+
+.code-background span {
+    position: absolute;
+    top: -100px;
+    color: rgba(0, 195, 255, 0.35);
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+    animation: codeMove linear infinite;
+    text-shadow: 0 0 10px #00bfff;
+}
+
+.code-background span:nth-child(1) { left: 5%; animation-duration: 12s; }
+.code-background span:nth-child(2) { left: 15%; animation-duration: 18s; }
+.code-background span:nth-child(3) { left: 25%; animation-duration: 14s; }
+.code-background span:nth-child(4) { left: 35%; animation-duration: 20s; }
+.code-background span:nth-child(5) { left: 45%; animation-duration: 16s; }
+.code-background span:nth-child(6) { left: 55%; animation-duration: 13s; }
+.code-background span:nth-child(7) { left: 65%; animation-duration: 21s; }
+.code-background span:nth-child(8) { left: 75%; animation-duration: 15s; }
+.code-background span:nth-child(9) { left: 85%; animation-duration: 19s; }
+.code-background span:nth-child(10) { left: 95%; animation-duration: 17s; }
+.code-background span:nth-child(11) { left: 30%; animation-duration: 23s; }
+.code-background span:nth-child(12) { left: 80%; animation-duration: 11s; }
+
+@keyframes codeMove {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(15deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="code-background">
+  <span> &lt;HTML&gt; </span>
+  <span> CSS { color: blue; } </span>
+  <span> JavaScript </span>
+  <span> function() </span>
+  <span> 01010101 </span>
+  <span> &lt;/div&gt; </span>
+  <span> const BOUHA = true; </span>
+  <span> @media screen </span>
+  <span> console.log() </span>
+  <span> { WEBSITE } </span>
+  <span> &lt;script&gt; </span>
+  <span> 10101010 </span>
+</div>
+<header class="top-bar">
+
+    <button class="theme-btn" id="themeBtn"
+            aria-label="تغيير المظهر">☀️</button>
+
+    <div class="site-title" id="animatedTitle"></div>
+
+    <button class="tools-btn" id="toolsBtn"
+            aria-label="قائمة الأدوات" aria-expanded="false">⋮</button>
+
+</header>
+
+<nav class="tools-menu" id="toolsMenu">
+    <a href="index.html">🏠 الرئيسية</a>
+    <a href="#projects">💻 المشاريع</a>
+    <a href="#contact">📞 اتصل بنا</a>
+    <a href="admin.html">⚙️ لوحة التحكم</a>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="hero-label">WEB DESIGN & DEVELOPMENT</span>
+
+        <h1>🐺 مرحباً بك في BOUHA WEB</h1>
+
+        <p>
+            نحول أفكارك إلى مواقع إلكترونية احترافية وعصرية.
+            <br>
+            اكتشف مشاريعنا وخدماتنا الرقمية.
+        </p>
+
+        <a href="#projects" class="hero-btn">
+            اكتشف المشاريع
+        </a>
+
+    </section>
+
+    <section class="projects-section" id="projects">
+
+        <div class="section-heading">
+            <h2>مشاريعنا</h2>
+            <p>اكتشف أحدث أعمالنا وتصاميمنا</p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+            <p class="empty-message">لا توجد مشاريع حالياً.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer id="contact">
+
+    <h2>BOUHA WEB</h2>
+
+    <p>للتواصل وطلب خدمات تصميم المواقع</p>
+
+    <div class="social-buttons">
+
+        <a class="whatsapp-btn"
+           href="https://wa.me/213794662455"
+           target="_blank" rel="noopener noreferrer">
+            <span>☘</span>
+            WhatsApp
+        </a>
+
+        <a class="facebook-btn"
+           href="https://www.facebook.com/share/1JmSBU6Y8Q/"
+           target="_blank" rel="noopener noreferrer">
+            <span>f</span>
+            Facebook
+        </a>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 BOUHA WEB - جميع الحقوق محفوظة
+    </p>
+
+</footer>
+
+<script>
+
+/* مفتاح تخزين المشاريع */
+const STORAGE_KEY = "bouha_web_projects";
+
+/* حركة العنوان حرفاً بعد حرف */
+const animatedTitle = document.getElementById("animatedTitle");
+
+[..."BOUHA WEB"].forEach((letter, index) => {
+    const span = document.createElement("span");
+    span.textContent = letter === " " ? "\u00A0" : letter;
+    span.style.setProperty("--i", index);
+    animatedTitle.appendChild(span);
+});
+
+/* الوضع الليلي والنهاري */
+const themeBtn = document.getElementById("themeBtn");
+
+function setTheme(theme) {
+    document.body.classList.toggle("light", theme === "light");
+    themeBtn.textContent = theme === "light" ? "🌙" : "☀️";
+    localStorage.setItem("bouha_web_theme", theme);
+}
+
+setTheme(localStorage.getItem("bouha_web_theme") || "dark");
+
+themeBtn.addEventListener("click", () => {
+    const newTheme = document.body.classList.contains("light")
+        ? "dark" : "light";
+
+    setTheme(newTheme);
+});
+
+/* قائمة الأدوات */
+const toolsBtn = document.getElementById("toolsBtn");
+const toolsMenu = document.getElementById("toolsMenu");
+
+toolsBtn.addEventListener("click", event => {
+    event.stopPropagation();
+
+    const isOpen = toolsMenu.classList.toggle("show");
+    toolsBtn.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.addEventListener("click", event => {
+    if (!toolsMenu.contains(event.target) &&
+        !toolsBtn.contains(event.target)) {
+
+        toolsMenu.classList.remove("show");
+        toolsBtn.setAttribute("aria-expanded", "false");
+    }
+});
+
+/* جلب المشاريع */
+function getProjects() {
+    try {
+        const projects = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "[]"
+        );
+
+        return Array.isArray(projects) ? projects : [];
+
+    } catch {
+        return [];
+    }
+}
+
+/* إنشاء عناصر نصية آمنة */
+function createTextElement(tag, text, className) {
+    const element = document.createElement(tag);
+    element.textContent = text || "";
+
+    if (className) {
+        element.className = className;
+    }
+
+    return element;
+}
+
+/* التحقق من الرابط */
+function getSafeLink(value) {
+    if (!value) return "";
+
+    try {
+        const url = new URL(value);
+
+        if (url.protocol === "http:" ||
+            url.protocol === "https:") {
+            return url.href;
+        }
+    } catch {
+        return "";
+    }
+
+    return "";
+}
+
+/* عرض المشاريع */
+function displayProjects() {
+
+    const grid = document.getElementById("projectsGrid");
+    const projects = getProjects();
+
+    grid.replaceChildren();
+
+    if (projects.length === 0) {
+        grid.appendChild(
+            createTextElement(
+                "p",
+                "لا توجد مشاريع حالياً.",
+                "empty-message"
+            )
+        );
+        return;
+    }
+
+    projects.forEach(project => {
+
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        if (project.image) {
+            const img = document.createElement("img");
+            img.src = project.image;
+            img.alt = project.title;
+            card.appendChild(img);
+        }
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+
+        const title = createTextElement("h2", project.title);
+        const description = createTextElement("p", project.description);
+        const price = createTextElement("div", project.price, "price");
+
+        const details = document.createElement("a");
+        details.className = "details-btn";
+        details.textContent = "طلب المشروع";
+
+        const safeLink = getSafeLink(project.link);
+
+        details.href = safeLink || "https://wa.me/213794662455";
+
+        if (safeLink) {
+            details.target = "_blank";
+            details.rel = "noopener noreferrer";
+        }
+
+        info.append(title, description, price, details);
+        card.appendChild(info);
+
+        grid.appendChild(card);
+    });
+}
+
+/* تشغيل عرض المشاريع */
+displayProjects();
+
+</script>
+
+</body>
+</html>
